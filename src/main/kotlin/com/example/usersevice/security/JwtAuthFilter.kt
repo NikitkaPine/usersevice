@@ -26,6 +26,7 @@ class JwtAuthFilter(
             path.startsWith("/swagger-ui") ||
             path.startsWith("/swagger-ui.html") ||
             path.startsWith("/v3/api-docs")) {
+            // It sure seems like this could be something that Spring Security might be able to handle ;)
             filterChain.doFilter(request, response)
             return
         }

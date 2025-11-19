@@ -4,6 +4,12 @@ services:
     image: postgres:alpine
     container_name: usersevice-postgresql
     environment:
+      # Not code related, so an extra for bonus points.
+      #
+      # Imagine that you have several environments with different configuration.
+      # Maybe for one of them (say, prod) you really don't want to have secret values
+      # anywhere outside the server where the application is running. What would be
+      # the ways to achieve that?
       POSTGRES_DB: userdb
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: GHD263ghjk!
