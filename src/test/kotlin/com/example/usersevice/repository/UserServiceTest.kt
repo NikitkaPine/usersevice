@@ -17,6 +17,8 @@ import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.transaction.annotation.Transactional
 import java.util.*
 
+// In general, what are the key differences between integration and unit tests?
+// What are the stronger sides of each and how they should complement each other?
 
 @Transactional
 class UserServiceTest {

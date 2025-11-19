@@ -60,6 +60,7 @@ class JwtUtil {
             true
         }catch (e: ExpiredJwtException) {
             println("JWT expired: ${e.message}")
+            // What are the main benefits that a logging framework could offer over printing to console?
             false
         } catch (e: MalformedJwtException) {
             println("Invalid format JWT")

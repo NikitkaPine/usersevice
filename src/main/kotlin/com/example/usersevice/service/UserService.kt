@@ -47,10 +47,12 @@ class UserService(
         return generateTokenPair(user.id!!)
     }
 
+    // How could you refactor UserService keeping the S part of SOLID in mind?
     @Transactional
     fun refreshToken(refreshToken: String): AuthResponse {
         val tokenEntity = refreshTokenService.findByToken(refreshToken)
             .orElseThrow { IllegalArgumentException("Invalid refresh token") }
+        // Why returning specific error messages in the response could be undesirable in a production environment?
 
         if (tokenEntity.revoked) {
             throw IllegalArgumentException("Refresh token has been revoked")
@@ -70,6 +72,8 @@ class UserService(
             throw IllegalArgumentException("Token is not a refresh token")
         }
 
+        // What all three `jwtUtil` calls above do to the token? How could you optimise this?
+
         return generateTokenPair(userId)
     }
 
@@ -77,10 +81,13 @@ class UserService(
         val accessToken = jwtUtil.generateAccessToken(userId)
         val refreshToken = jwtUtil.generateRefreshToken(userId)
 
+        // What is the potential issue with storing all of the refresh tokens in the DB?
+        // Can you think of another strategy to invalidate all tokens issued in the past for a user?
         refreshTokenService.createRefreshToken(
             userId = userId,
             token = refreshToken,
             expiresAt = LocalDateTime.now().plusDays(1)
+            // Is this the correct value for `expiresAt`? What would you put here instead?
         )
 
         return AuthResponse(

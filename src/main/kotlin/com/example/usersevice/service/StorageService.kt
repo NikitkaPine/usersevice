@@ -49,6 +49,8 @@ class StorageService {
         try{
             val fileName = avatarUrl.substringAfterLast("/")
             val filePath = Paths.get(uploadPath).resolve(fileName)
+            // Why are you doing the URL splitting and the path substitution here?
+            // What could you change in the way that the URL is stored to avoid this?
 
             if(Files.exists(filePath)){
                 Files.delete((filePath))
